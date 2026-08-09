@@ -13,15 +13,15 @@ class RelationshipTest extends TestCase
 {
 	use RefreshDatabase;
 
-	protected $path = '/api/relationships';
+	protected string $path = '/api/relationships';
 
-	protected $person1;
+	protected Person $person1;
 
-	protected $person2;
+	protected Person $person2;
 
-	protected $relationship;
+	protected Relationship $relationship;
 
-	protected $user;
+	protected User $user;
 
 	protected function setUp() : void
 	{
@@ -113,8 +113,8 @@ class RelationshipTest extends TestCase
 	public function testStore(array $args) : void
 	{
 		$this->travelTo(new \Carbon\Carbon('2001-02-03 04:05:06'));
-		$person1 = \App\Models\Person::factory()->create(['slug' => 'kevin-webster', 'first_name' => 'Kevin', 'last_name' => 'Webster']);
-		$person2 = \App\Models\Person::factory()->create(['slug' => 'sally-seddon', 'first_name' => 'Sally', 'last_name' => 'Seddon']);
+		$person1 = Person::factory()->create(['slug' => 'kevin-webster', 'first_name' => 'Kevin', 'last_name' => 'Webster']);
+		$person2 = Person::factory()->create(['slug' => 'sally-seddon', 'first_name' => 'Sally', 'last_name' => 'Seddon']);
 		$args['body'] = $this->replaceToken('%person_1_id%', (string) $person1->getKey(), $args['body']);
 		$args['body'] = $this->replaceToken('%person_2_id%', (string) $person2->getKey(), $args['body']);
 		$args['response'] = $this->replaceToken('%person_1_id%', (string) $person1->getKey(), $args['response']);
@@ -218,8 +218,8 @@ class RelationshipTest extends TestCase
 	#[DataProvider('updateProvider')]
 	public function testUpdate(array $args) : void
 	{
-		$person1 = \App\Models\Person::factory()->create(['slug' => 'kevin-webster', 'first_name' => 'Kevin', 'last_name' => 'Webster']);
-		$person2 = \App\Models\Person::factory()->create(['slug' => 'sally-seddon', 'first_name' => 'Sally', 'last_name' => 'Seddon']);
+		$person1 = Person::factory()->create(['slug' => 'kevin-webster', 'first_name' => 'Kevin', 'last_name' => 'Webster']);
+		$person2 = Person::factory()->create(['slug' => 'sally-seddon', 'first_name' => 'Sally', 'last_name' => 'Seddon']);
 		$args['body'] = $this->replaceToken('%id%', (string) $this->relationship->getKey(), $args['body']);
 		$args['body'] = $this->replaceToken('%person_1_id%', (string) $person1->getKey(), $args['body']);
 		$args['body'] = $this->replaceToken('%person_2_id%', (string) $person2->getKey(), $args['body']);

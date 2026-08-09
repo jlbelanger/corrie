@@ -12,11 +12,11 @@ class PersonTest extends TestCase
 {
 	use RefreshDatabase;
 
-	protected $path = '/api/people';
+	protected string $path = '/api/people';
 
-	protected $person;
+	protected Person $person;
 
-	protected $user;
+	protected User $user;
 
 	protected function setUp() : void
 	{
