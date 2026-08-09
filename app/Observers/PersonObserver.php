@@ -7,11 +7,7 @@ use Illuminate\Support\Carbon;
 
 class PersonObserver
 {
-	/**
-	 * @param  Person $person
-	 * @return void
-	 */
-	public function updating(Person $person)
+	public function updating(Person $person) : void
 	{
 		if (!$person->isDirty('slug')) {
 			return;
@@ -34,11 +30,7 @@ class PersonObserver
 		}
 	}
 
-	/**
-	 * @param  Person $person
-	 * @return void
-	 */
-	public function updated(Person $person)
+	public function updated(Person $person) : void
 	{
 		// When uploading or removing file, delete the old file.
 		if ($person->isDirty('filename')) {
@@ -52,11 +44,7 @@ class PersonObserver
 		}
 	}
 
-	/**
-	 * @param  Person $person
-	 * @return void
-	 */
-	public function deleted(Person $person)
+	public function deleted(Person $person) : void
 	{
 		// Delete associated files.
 		if ($person->filename) {

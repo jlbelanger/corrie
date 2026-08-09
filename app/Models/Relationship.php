@@ -28,33 +28,21 @@ class Relationship extends Model
 		'created_at' => 'datetime:Y-m-d',
 	];
 
-	/**
-	 * @return array
-	 */
 	public function additionalAttributes() : array
 	{
 		return ['name', 'date_added'];
 	}
 
-	/**
-	 * @return string
-	 */
 	protected function dataType() : string
 	{
 		return 'relationships';
 	}
 
-	/**
-	 * @return string
-	 */
 	protected function getDateAddedAttribute() : string
 	{
 		return (string) $this->created_at;
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getNameAttribute() : string
 	{
 		return $this->person1()->first()->getNameAttribute() . ' & ' . $this->person2()->first()->getNameAttribute();
@@ -69,25 +57,16 @@ class Relationship extends Model
 		return $this->person2()->first();
 	}
 
-	/**
-	 * @return BelongsTo
-	 */
 	public function person1() : BelongsTo
 	{
 		return $this->belongsTo(Person::class, 'person_1_id');
 	}
 
-	/**
-	 * @return BelongsTo
-	 */
 	public function person2() : BelongsTo
 	{
 		return $this->belongsTo(Person::class, 'person_2_id');
 	}
 
-	/**
-	 * @return array
-	 */
 	public function rules() : array
 	{
 		return [
@@ -101,9 +80,6 @@ class Relationship extends Model
 		];
 	}
 
-	/**
-	 * @return array
-	 */
 	public function singularRelationships() : array
 	{
 		return ['person_1', 'person_2'];

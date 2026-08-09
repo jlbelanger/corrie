@@ -33,25 +33,16 @@ class Person extends Model
 		'num_appearances' => 'integer',
 	];
 
-	/**
-	 * @return array
-	 */
 	public function additionalAttributes() : array
 	{
 		return ['name', 'date_added'];
 	}
 
-	/**
-	 * @return string
-	 */
 	protected function getDateAddedAttribute() : string
 	{
 		return (string) $this->created_at;
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getNameAttribute() : string
 	{
 		// First name.
@@ -91,9 +82,6 @@ class Person extends Model
 		return trim($name . ' ' . implode(' ', $names));
 	}
 
-	/**
-	 * @return BelongsToMany
-	 */
 	public function getAdoptiveParentsAttribute() : BelongsToMany
 	{
 		return $this->belongsToMany(self::class, 'person_person', 'person_2_id', 'person_1_id')
@@ -102,9 +90,6 @@ class Person extends Model
 			->orderBy('people.gender', 'DESC');
 	}
 
-	/**
-	 * @return BelongsToMany
-	 */
 	public function getBiologicalParentsAttribute() : BelongsToMany
 	{
 		return $this->belongsToMany(self::class, 'person_person', 'person_2_id', 'person_1_id')
@@ -215,33 +200,21 @@ class Person extends Model
 		return $output;
 	}
 
-	/**
-	 * @return array
-	 */
 	public function multiRelationships() : array
 	{
 		return ['relationships_as_person_1', 'relationships_as_person_2'];
 	}
 
-	/**
-	 * @return HasMany
-	 */
 	public function relationshipsAsPerson1() : HasMany
 	{
 		return $this->hasMany(Relationship::class, 'person_1_id');
 	}
 
-	/**
-	 * @return HasMany
-	 */
 	public function relationshipsAsPerson2() : HasMany
 	{
 		return $this->hasMany(Relationship::class, 'person_2_id');
 	}
 
-	/**
-	 * @return array
-	 */
 	public function rules() : array
 	{
 		return [
@@ -257,12 +230,6 @@ class Person extends Model
 		];
 	}
 
-	/**
-	 * @param  string $key
-	 * @param  string $filename
-	 * @param  array  $data
-	 * @return string
-	 */
 	public function uploadedFilename(string $key, string $filename, array $data = []) : string // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundInExtendedClassBeforeLastUsed
 	{
 		$slug = !empty($data['attributes']['slug']) ? $data['attributes']['slug'] : $this->slug;

@@ -16,7 +16,7 @@ class Authenticate extends Middleware
 	 * @return void
 	 */
 	// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundInExtendedClassAfterLastUsed, Squiz.Commenting.FunctionComment.TypeHintMissing
-	protected function unauthenticated($request, array $guards)
+	protected function unauthenticated($request, array $guards) : void
 	{
 		throw JsonApiException::generate([['title' => 'You are not logged in.', 'status' => '401']], 401);
 	}
