@@ -92,7 +92,7 @@ class AppServiceProvider extends ServiceProvider
 		});
 	}
 
-	protected function configureRateLimiting()
+	protected function configureRateLimiting() : void
 	{
 		RateLimiter::for('api', function (Request $request) {
 			if (app()->isLocal()) {
