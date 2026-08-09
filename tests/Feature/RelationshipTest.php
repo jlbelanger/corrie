@@ -29,8 +29,8 @@ class RelationshipTest extends TestCase
 		$this->person1 = Person::factory()->create(['slug' => 'ken-barlow', 'first_name' => 'Ken', 'last_name' => 'Barlow']);
 		$this->person2 = Person::factory()->create(['slug' => 'mike-baldwin', 'first_name' => 'Mike', 'last_name' => 'Baldwin']);
 		$this->relationship = Relationship::factory()->create([
-			'person_1_id' => $this->person1->id,
-			'person_2_id' => $this->person2->id,
+			'person_1_id' => $this->person1->getKey(),
+			'person_2_id' => $this->person2->getKey(),
 			'created_at' => null,
 		]);
 		$this->user = User::factory()->create();
@@ -42,7 +42,7 @@ class RelationshipTest extends TestCase
 		$response->assertExactJson([
 			'data' => [
 				[
-					'id' => (string) $this->relationship->id,
+					'id' => (string) $this->relationship->getKey(),
 					'type' => 'relationships',
 					'attributes' => [
 						'date_added' => '',
@@ -115,10 +115,10 @@ class RelationshipTest extends TestCase
 		$this->travelTo(new \Carbon\Carbon('2001-02-03 04:05:06'));
 		$person1 = \App\Models\Person::factory()->create(['slug' => 'kevin-webster', 'first_name' => 'Kevin', 'last_name' => 'Webster']);
 		$person2 = \App\Models\Person::factory()->create(['slug' => 'sally-seddon', 'first_name' => 'Sally', 'last_name' => 'Seddon']);
-		$args['body'] = $this->replaceToken('%person_1_id%', (string) $person1->id, $args['body']);
-		$args['body'] = $this->replaceToken('%person_2_id%', (string) $person2->id, $args['body']);
-		$args['response'] = $this->replaceToken('%person_1_id%', (string) $person1->id, $args['response']);
-		$args['response'] = $this->replaceToken('%person_2_id%', (string) $person2->id, $args['response']);
+		$args['body'] = $this->replaceToken('%person_1_id%', (string) $person1->getKey(), $args['body']);
+		$args['body'] = $this->replaceToken('%person_2_id%', (string) $person2->getKey(), $args['body']);
+		$args['response'] = $this->replaceToken('%person_1_id%', (string) $person1->getKey(), $args['response']);
+		$args['response'] = $this->replaceToken('%person_2_id%', (string) $person2->getKey(), $args['response']);
 
 		$response = $this->actingAs($this->user)->json('POST', $this->path, $args['body']);
 		if (!empty($response['data']['id'])) {
@@ -156,10 +156,10 @@ class RelationshipTest extends TestCase
 	#[DataProvider('showProvider')]
 	public function testShow(array $args) : void
 	{
-		$args['response'] = $this->replaceToken('%id%', (string) $this->relationship->id, $args['response']);
+		$args['response'] = $this->replaceToken('%id%', (string) $this->relationship->getKey(), $args['response']);
 		$args['response'] = $this->replaceToken('%person_1_id%', (string) $this->relationship->person_1_id, $args['response']);
 		$args['response'] = $this->replaceToken('%person_2_id%', (string) $this->relationship->person_2_id, $args['response']);
-		$response = $this->actingAs($this->user)->json('GET', $this->path . '/' . $this->relationship->id);
+		$response = $this->actingAs($this->user)->json('GET', $this->path . '/' . $this->relationship->getKey());
 		$response->assertExactJson($args['response']);
 		$response->assertStatus($args['code']);
 	}
@@ -220,13 +220,13 @@ class RelationshipTest extends TestCase
 	{
 		$person1 = \App\Models\Person::factory()->create(['slug' => 'kevin-webster', 'first_name' => 'Kevin', 'last_name' => 'Webster']);
 		$person2 = \App\Models\Person::factory()->create(['slug' => 'sally-seddon', 'first_name' => 'Sally', 'last_name' => 'Seddon']);
-		$args['body'] = $this->replaceToken('%id%', (string) $this->relationship->id, $args['body']);
-		$args['body'] = $this->replaceToken('%person_1_id%', (string) $person1->id, $args['body']);
-		$args['body'] = $this->replaceToken('%person_2_id%', (string) $person2->id, $args['body']);
-		$args['response'] = $this->replaceToken('%id%', (string) $this->relationship->id, $args['response']);
-		$args['response'] = $this->replaceToken('%person_1_id%', (string) $person1->id, $args['response']);
-		$args['response'] = $this->replaceToken('%person_2_id%', (string) $person2->id, $args['response']);
-		$response = $this->actingAs($this->user)->json('PUT', $this->path . '/' . $this->relationship->id, $args['body']);
+		$args['body'] = $this->replaceToken('%id%', (string) $this->relationship->getKey(), $args['body']);
+		$args['body'] = $this->replaceToken('%person_1_id%', (string) $person1->getKey(), $args['body']);
+		$args['body'] = $this->replaceToken('%person_2_id%', (string) $person2->getKey(), $args['body']);
+		$args['response'] = $this->replaceToken('%id%', (string) $this->relationship->getKey(), $args['response']);
+		$args['response'] = $this->replaceToken('%person_1_id%', (string) $person1->getKey(), $args['response']);
+		$args['response'] = $this->replaceToken('%person_2_id%', (string) $person2->getKey(), $args['response']);
+		$response = $this->actingAs($this->user)->json('PUT', $this->path . '/' . $this->relationship->getKey(), $args['body']);
 		$response->assertExactJson($args['response']);
 		$response->assertStatus($args['code']);
 	}
@@ -243,7 +243,7 @@ class RelationshipTest extends TestCase
 	#[DataProvider('destroyProvider')]
 	public function testDestroy(array $args) : void
 	{
-		$response = $this->actingAs($this->user)->json('DELETE', $this->path . '/' . $this->relationship->id);
+		$response = $this->actingAs($this->user)->json('DELETE', $this->path . '/' . $this->relationship->getKey());
 		if (!empty($args['response'])) {
 			$response->assertExactJson($args['response']);
 			$response->assertStatus($args['code']);
